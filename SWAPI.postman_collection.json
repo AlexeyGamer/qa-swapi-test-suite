@@ -1,0 +1,124 @@
+{
+  "info": {
+    "_postman_id": "5ddfb40d-8d67-43d7-8f9b-a5fd34bbb248",
+    "name": "SWAPI",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60384339",
+    "_collection_link": "https://go.postman.co/collection/60384339-5ddfb40d-8d67-43d7-8f9b-a5fd34bbb248?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Folder",
+      "item": [
+        {
+          "name": "Root",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Get Film Titles\", function () {\n    // 1. Получаем данные из ответа на запрос к планете\n    var planetData = pm.response.json();\n    var filmUrls = planetData.films;\n\n    // 2. Проходимся по каждой ссылке\n    filmUrls.forEach(function(url) {\n        // Делаем асинхронный запрос к ссылке на фильм\n        pm.sendRequest(url, function (err, res) {\n            if (err) { console.log(err); return; }\n            \n            // Извлекаем название фильма\n            var filmTitle = res.json().title;\n            \n            // Выводим в консоль Postman (View -> Show Postman Console)\n            console.log(\"Фильм на планете: \" + filmTitle);\n        });\n    });\n});\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://swapi.dev/api/",
+              "protocol": "https",
+              "host": [
+                "swapi",
+                "dev"
+              ],
+              "path": [
+                "api",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "People",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Get Film Titles\", function () {",
+                  "    // 1. Получаем данные из ответа на запрос к планете",
+                  "    var planetData = pm.response.json();",
+                  "    var filmUrls = planetData.films;",
+                  "",
+                  "    // 2. Проходимся по каждой ссылке",
+                  "    filmUrls.forEach(function(url) {",
+                  "        // Делаем асинхронный запрос к ссылке на фильм",
+                  "        pm.sendRequest(url, function (err, res) {",
+                  "            if (err) { console.log(err); return; }",
+                  "            ",
+                  "            // Извлекаем название фильма",
+                  "            var filmTitle = res.json().title;",
+                  "            ",
+                  "            // Выводим в консоль Postman (View -> Show Postman Console)",
+                  "            console.log(\"Фильм на планете: \" + filmTitle);",
+                  "        });",
+                  "    });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://swapi.dev/api/people/?search=Skywalker&gender=female",
+              "protocol": "https",
+              "host": [
+                "swapi",
+                "dev"
+              ],
+              "path": [
+                "api",
+                "people",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Skywalker"
+                },
+                {
+                  "key": "gender",
+                  "value": "female"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "ya_key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "lsusdgfdfuudoifa",
+        "type": "string"
+      }
+    ]
+  }
+}
